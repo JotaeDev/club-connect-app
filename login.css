@@ -313,3 +313,19 @@ body {
   color: black;
   margin-bottom: 12px;
 }
+
+.forgot-password-link {
+    align-self: flex-end;
+    font-family: var(--primary-font-family);
+    font-size: 18px;
+    color: rgb(67, 131, 214);
+    text-decoration: none;
+    margin-right: 2px;
+    margin-bottom: -4px;
+    margin-top: -4px;
+    cursor: pointer;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+}

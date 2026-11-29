@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-analytics.js";
-import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { showAppAlert, showAppConfirm } from './dialog.js';
 
 const firebaseConfig = {
@@ -16,6 +16,43 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+const forgotPassword = document.getElementById("forgot-password");
+
+forgotPassword.addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("username").value.trim();
+
+    if (!email) {
+        await showAppAlert("Please enter your email address first.");
+        return;
+    }
+
+    const confirmed = await showAppConfirm(
+        `Would you like to send a password reset email to ${email}?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        await sendPasswordResetEmail(auth, email);
+
+        await showAppAlert(
+            "A password reset email has been sent. Please check your inbox!"
+        );
+
+    } catch (error) {
+        console.error("Password reset error:", error);
+
+        if (error.code === "auth/invalid-email") {
+            await showAppAlert("Please enter a valid email address.");
+        } else if (error.code === "auth/too-many-requests") {
+            await showAppAlert("Too many requests. Please wait before trying again.");
+        } else {
+            await showAppAlert("Unable to send the password reset email. Please try again.");
+        }
+    }
+});
 
 
 function getLoginErrorMessage(code) {
