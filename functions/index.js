@@ -21,6 +21,14 @@ const resendApiKey = defineSecret("RESEND_API_KEY");
 // Limit simultaneous function instances
 setGlobalOptions({ maxInstances: 10 });
 
+const escapeHtml = (value) =>
+    String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
 // Send an email whenever a new announcement is created
 exports.sendAnnouncementEmail = onDocumentCreated(
     {
@@ -43,6 +51,7 @@ exports.sendAnnouncementEmail = onDocumentCreated(
         }
 
         const club = clubSnap.data();
+        const senderName = club.memberNames?.[announcement.createdByUid];
 
         // Get approved members
         const memberUIDs = club.memberUIDs || [];
@@ -87,10 +96,20 @@ exports.sendAnnouncementEmail = onDocumentCreated(
 
             try {
                 const { error } = await resend.emails.send({
-                    from: "Club Connect <announcements@club-connect.org>",
+                    from: `${clubName} <announcements@club-connect.org>`,
                     to: user.email,
-                    subject: `[${clubName}] ${title}`,
-                    text: content,
+                    subject: `${title}`,
+                    html: `
+                        <div style="margin: 0; padding: 0; font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #333333; white-space: pre-wrap;">${escapeHtml(content)}</div>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 24px;">
+                            <tr>
+                                <td style="border-top: 1px solid #eeeeee; padding-top: 12px;">
+                                    <span style="font-size: 12px; color: #999999;">Sent by ${escapeHtml(senderName || clubName)} via Club Connect</span>
+                                </td>
+                            </tr>
+                        </table>
+                    `,
+                    text: `${content}\n\nSent by ${senderName || clubName} via Club Connect`,
                 });
 
                 if (error) {
