@@ -103,7 +103,7 @@ exports.sendAnnouncementEmail = onDocumentCreated(
                         <div style="margin: 0; padding: 0; font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #333333; white-space: pre-wrap;">${escapeHtml(content)}</div>
                         <table style="width: 100%; border-collapse: collapse; margin-top: 24px;">
                             <tr>
-                                <td style="border-top: 1px solid #eeeeee; padding-top: 12px;">
+                                <td style="border-top: 0px solid #eeeeee; padding-top: 0px;">
                                     <span style="font-size: 12px; color: #999999;">Sent by ${escapeHtml(senderName || clubName)} via Club Connect</span>
                                 </td>
                             </tr>
