@@ -104,7 +104,7 @@ exports.sendAnnouncementEmail = onDocumentCreated(
                         <table style="width: 100%; border-collapse: collapse; margin-top: 24px;">
                             <tr>
                                 <td style="border-top: 0px solid #eeeeee; padding-top: 0px;">
-                                    <span style="font-size: 12px; color: #999999;">Sent by ${escapeHtml(senderName || clubName)} via Club Connect</span>
+                                    <span style="font-size: 12px; color: #999999; display: inline-block; margin-left: -1px;">Sent by ${escapeHtml(senderName || clubName)} via Club Connect</span>
                                 </td>
                             </tr>
                         </table>
