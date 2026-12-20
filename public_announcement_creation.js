@@ -201,7 +201,7 @@ function createEditingCardElement(initialData = {}, isNewAnnouncement = true, an
             <textarea id="edit-content-${id}" rows="5" required>${escapeHtml(initialData.content || '')}</textarea>
         </div>
         <div class="announcement-card-actions">
-            <button class="save-btn">SAVE</button>
+            <button class="save-btn">${isNewAnnouncement ? 'POST' : 'SAVE'}</button>
             <button class="cancel-btn">CANCEL</button>
         </div>
     `;
